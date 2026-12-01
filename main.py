@@ -218,9 +218,26 @@ def main_page() -> None:
     ui.add_head_html("""
         <style>
             body { background: #f5f7fb; }
+            .q-table {
+                width: 100%;
+                table-layout: fixed;
+            }
+            .q-table th,
+            .q-table td {
+                white-space: normal !important;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+                vertical-align: top;
+            }
             .q-table th { font-weight: 700; background: #f0e9df; }
             .q-table tbody tr { cursor: pointer; }
             .q-table tbody tr:hover { background: #fff7ed !important; }
+            .conteudo-cell {
+                white-space: normal;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+                line-height: 1.4;
+            }
         </style>
     """)
 
@@ -242,7 +259,15 @@ def main_page() -> None:
             total_label = ui.label()
             ui.label("Dica: dê duplo clique em uma linha para editar ou excluir.").classes("text-gray-600")
 
-        item_table = ui.table(columns=COLUMNS, rows=list_items(), row_key="id", pagination={"rowsPerPage": 25}).classes("w-full")
+        item_table = ui.table(columns=COLUMNS, rows=list_items(), row_key="id", pagination={"rowsPerPage": 25}).classes("w-full overflow-x-hidden")
+        item_table.add_slot(
+            "body-cell-conteudo",
+            """
+            <q-td :props="props">
+                <div class="conteudo-cell">{{ props.value || '—' }}</div>
+            </q-td>
+            """,
+        )
         item_table.add_slot(
             "body-cell-link",
             """
